@@ -4,6 +4,7 @@
   const defaults = {
     stars: 0,
     sound: true,
+    voice: 'natural',
     badges: [],
     levels: {},
     stats: {
@@ -61,6 +62,10 @@
         checkBadges();
       }
     },
+    setVoice(mode) {
+      state.voice = mode;
+      save();
+    },
     reset() {
       state = JSON.parse(JSON.stringify(defaults));
       save();
@@ -104,17 +109,62 @@
     speechSynthesis.onvoiceschanged = loadVoices;
   }
 
+  const audioCache = new Map();
+  let currentAudio = null;
+
+  function pauseAudio() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+  }
+
+  function getAudio(key) {
+    if (!audioCache.has(key)) {
+      const a = new Audio('assets/audio/' + key + '.mp3');
+      a.preload = 'auto';
+      audioCache.set(key, a);
+    }
+    return audioCache.get(key);
+  }
+
+  /* 固定内容优先播放预生成的神经语音，失败时回退系统朗读 */
+  function say(key, text, lang, rate) {
+    if (!state.sound) { toast('🔇 声音已关闭，点右上角小喇叭打开哦'); return; }
+    if (state.voice === 'natural' && key) {
+      pauseAudio();
+      try { speechSynthesis.cancel(); } catch (e) {}
+      const a = getAudio(key);
+      currentAudio = a;
+      a.playbackRate = rate ? (rate < 0.7 ? 0.85 : (rate > 0.9 ? 1.1 : 1)) : 1;
+      a.onended = () => { if (currentAudio === a) currentAudio = null; };
+      const p = a.play();
+      if (p && p.catch) {
+        p.catch(() => { if (currentAudio === a) { currentAudio = null; speak(text, lang, rate); } });
+      }
+      return;
+    }
+    speak(text, lang, rate);
+  }
+
   function pickVoice(lang) {
     if (!voices.length) loadVoices();
     const prefix = lang.split('-')[0].toLowerCase();
     const same = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').indexOf(prefix) === 0);
     if (!same.length) return null;
+    const priority = [/natural/i, /xiaoxiao/i, /xiaoyi/i, /yunxi/i, /meijia/i, /tingting/i, /huihui/i, /google/i, /samantha/i, /jenny/i];
+    for (const re of priority) {
+      const v = same.find(x => re.test(x.name || ''));
+      if (v) return v;
+    }
     const local = same.filter(v => v.localService);
     return local[0] || same[0];
   }
 
   function speak(text, lang, rate) {
     if (!state.sound) { toast('🔇 声音已关闭，点右上角小喇叭打开哦'); return; }
+    pauseAudio();
     if (!('speechSynthesis' in window)) { toast('这个浏览器暂时不支持朗读哦'); return; }
     try {
       speechSynthesis.cancel();
@@ -129,7 +179,10 @@
     } catch (e) { toast('朗读出了点小问题，再试一次吧'); }
   }
 
-  function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} }
+  function stopSpeak() {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    pauseAudio();
+  }
 
   /* ---------- 音效 ---------- */
   let audioCtx = null;
@@ -211,5 +264,5 @@
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  window.Core = { Store, speak, stopSpeak, sfx, toast, confetti, rand, pick, shuffle, sample, opts, esc };
+  window.Core = { Store, say, speak, stopSpeak, sfx, toast, confetti, rand, pick, shuffle, sample, opts, esc };
 })();

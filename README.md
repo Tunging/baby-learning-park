@@ -25,6 +25,17 @@ https://tunging.github.io/baby-learning-park/
 当前站点已通过 GitHub Pages 发布，仓库：https://github.com/Tunging/baby-learning-park
 所有进度保存在浏览器 localStorage，无需后端。
 
+## 语音方案
+默认使用「自然语音」：字母、数字、古诗由微软 Edge 神经语音提前生成 MP3（87 个文件，约 1.4MB），
+手机端直接播放，声音自然且不依赖浏览器自带 TTS；随机题目和音频加载失败时回退到系统朗读。
+在首页「温馨提示」卡片里可切换为「系统朗读」（不下载音频）。
+
+重新生成音频：
+```bash
+python3 -m venv .venv && .venv/bin/pip install edge-tts
+.venv/bin/python scripts/gen_audio.py
+```
+
 ## 说明
 - 按钮最小点击区域 44px，适配小手操作
 - PC 端左侧边栏导航，移动端底部 Tab

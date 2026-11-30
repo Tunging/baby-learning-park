@@ -61,10 +61,23 @@
           <h2 class="section-title"><span class="emoji">💡</span>温馨提示</h2>
           <p class="hint">每次答对题目、读完古诗、完成配对，都能得到星星 ⭐。攒够 30 颗星星可以解锁「星星收藏家」徽章哦！</p>
           <p class="hint mt16">点一点右上角的 🔊 可以打开或关闭声音。学习进度会自动保存在这台设备上。</p>
+          <div class="row mt16">
+            <button class="btn small voice-choice ${s.voice === 'natural' ? 'on' : ''}" id="voiceNatural">🎙️ 自然语音（推荐）</button>
+            <button class="btn small voice-choice ${s.voice === 'system' ? 'on' : ''}" id="voiceSystem">🔈 系统朗读</button>
+          </div>
+          <p class="hint" style="margin-top:8px">自然语音像真人老师一样，是提前生成好的高品质声音；系统朗读使用手机自带的声音，无需下载音频。</p>
           <button class="btn small blue mt16" id="resetAll">🧹 重新开始（清空进度）</button>
         </div>
       </div>`;
     document.querySelectorAll('#view [data-route]').forEach(b => b.addEventListener('click', () => go(b.dataset.route)));
+    function switchVoice(mode) {
+      Store.setVoice(mode);
+      sfx('click');
+      toast(mode === 'natural' ? '🎙️ 已切换为自然语音' : '🔈 已切换为系统朗读');
+      home();
+    }
+    document.getElementById('voiceNatural').addEventListener('click', () => switchVoice('natural'));
+    document.getElementById('voiceSystem').addEventListener('click', () => switchVoice('system'));
     document.getElementById('resetAll').addEventListener('click', () => {
       if (confirm('确定要清空所有星星、徽章和闯关进度吗？')) {
         Store.reset();

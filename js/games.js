@@ -1,6 +1,6 @@
 /* 宝贝学习乐园 - 五大学习模块 */
 (function () {
-  const { Store, speak, stopSpeak, sfx, toast, confetti, rand, pick, shuffle, sample, opts, esc } = Core;
+  const { Store, say, speak, stopSpeak, sfx, toast, confetti, rand, pick, shuffle, sample, opts, esc } = Core;
   const CARD_COLORS = ['mc-pink', 'mc-blue', 'mc-yellow', 'mc-green', 'mc-purple'];
   const SHAPES = ['🔺', '🔵', '🟨', '⭐', '🟩', '🟣', '❤️', '🔶', '🟠', '💙'];
   const view = () => document.getElementById('view');
@@ -186,7 +186,7 @@
       btn.addEventListener('click', () => {
         const l = DATA.LETTERS[+btn.dataset.i];
         sfx('click');
-        speak(`${l.up}. ${l.word}`, 'en-US', 0.8);
+        say('letter_' + l.up, `${l.up}. ${l.word}`, 'en-US', 0.8);
         toast(`${l.up} ${l.low} — ${l.emoji} ${l.word}（${l.zh}）`, 2200);
       });
     });
@@ -223,7 +223,7 @@
         matched++;
         score.textContent = `已配对 ${matched} / 6`;
         sfx('correct');
-        speak(selUp.dataset.up, 'en-US', 0.85);
+        say('letter_' + selUp.dataset.up, selUp.dataset.up, 'en-US', 0.85);
         selUp = null; selLow = null;
         if (matched === 6) {
           Store.addStat('matchWins');
@@ -303,7 +303,11 @@
       </div>`, root => {
       root.querySelector('#backPoems').addEventListener('click', () => poems());
       root.querySelectorAll('[data-line]').forEach(el => {
-        const read = () => { const l = p.lines[+el.dataset.line]; sfx('click'); speak(l.t.replace(/[，。]/g, ''), 'zh-CN', 0.72); };
+        const read = () => {
+          const idx = +el.dataset.line, l = p.lines[idx];
+          sfx('click');
+          say('poem_' + p.id + '_l' + idx, l.t, 'zh-CN', 0.72);
+        };
         el.addEventListener('click', read);
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); read(); } });
       });
@@ -311,7 +315,7 @@
         const isNew = Store.state.stats.readPoems.indexOf(p.id) === -1;
         Store.markPoem(p.id);
         sfx('click');
-        speak(p.title + '。' + p.lines.map(l => l.t).join(''), 'zh-CN', rate);
+        say('poem_' + p.id + '_all', p.title + '。' + p.lines.map(l => l.t).join(''), 'zh-CN', rate);
         if (isNew) { Store.addStar(2); toast('📖 读完一首诗，奖励 2 颗星星', 2400); }
         else toast('跟着一起大声读吧！', 1600);
       }
@@ -353,7 +357,7 @@
     box.querySelectorAll('[data-n]').forEach(btn => btn.addEventListener('click', () => {
       const n = +btn.dataset.n;
       sfx('click');
-      speak(DATA.CN_NUM[n], 'zh-CN', 0.8);
+      say('num_' + n, DATA.CN_NUM[n], 'zh-CN', 0.8);
       toast(`${n} — ${DATA.CN_NUM[n]}`, 1400);
     }));
   }
@@ -376,7 +380,7 @@
           box.querySelector('#nTotal').textContent = `做了 ${total}`;
           Store.addStar(1);
           Store.addStat(kind === 'math' ? 'mathCorrect' : 'countCorrect');
-          if (kind === 'math' && q.speakText) speak(String(q.answer), 'zh-CN', 0.85);
+          if (kind === 'math' && q.speakText) say('num_' + q.answer, String(q.answer), 'zh-CN', 0.85);
           setTimeout(next, 1100);
         }
       });
