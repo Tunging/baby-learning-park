@@ -6,6 +6,7 @@
     sound: true,
     voice: 'natural',
     badges: [],
+    cars: [],
     levels: {},
     stats: {
       mathCorrect: 0,
@@ -22,6 +23,7 @@
     state = Object.assign(JSON.parse(JSON.stringify(defaults)), saved || {});
     state.stats = Object.assign(JSON.parse(JSON.stringify(defaults.stats)), saved && saved.stats || {});
     state.badges = Array.isArray(state.badges) ? state.badges : [];
+    state.cars = Array.isArray(state.cars) ? state.cars : [];
     state.levels = state.levels || {};
     if (!Array.isArray(state.stats.readPoems)) state.stats.readPoems = [];
   } catch (e) {
@@ -39,19 +41,19 @@
       n = n || 1;
       state.stars += n;
       save();
-      checkBadges();
+      checkRewards();
       App.refreshStars();
     },
     addStat(name, n) {
       state.stats[name] = (state.stats[name] || 0) + (n == null ? 1 : n);
       save();
-      checkBadges();
+      checkRewards();
     },
     markPoem(id) {
       if (state.stats.readPoems.indexOf(id) === -1) {
         state.stats.readPoems.push(id);
         save();
-        checkBadges();
+        checkRewards();
       }
     },
     setLevel(id, stars) {
@@ -59,7 +61,7 @@
       if (stars > old) {
         state.levels[id] = stars;
         save();
-        checkBadges();
+        checkRewards();
       }
     },
     setVoice(mode) {
@@ -68,6 +70,10 @@
     },
     reset() {
       state = JSON.parse(JSON.stringify(defaults));
+      revealQueue.length = 0;
+      revealing = false;
+      const box = document.getElementById('carReveal');
+      if (box) box.classList.remove('show');
       save();
       App.refreshStars();
     }
@@ -99,6 +105,46 @@
       confetti(26);
       setTimeout(() => toast('🎉 解锁新徽章：' + fresh.map(b => b.name).join('、'), 3200), 180);
     }
+  }
+
+  function checkRewards() {
+    checkBadges();
+    checkCars();
+  }
+
+  const revealQueue = [];
+  let revealing = false;
+
+  function checkCars() {
+    const fresh = DATA.CARS.filter(c => c.check(state) && state.cars.indexOf(c.id) === -1);
+    if (!fresh.length) return;
+    fresh.forEach(c => state.cars.push(c.id));
+    save();
+    sfx('unlock');
+    confetti(34);
+    fresh.forEach(c => revealQueue.push(c));
+    if (!revealing) showNextCar();
+  }
+
+  function showNextCar() {
+    if (!revealQueue.length) { revealing = false; return; }
+    revealing = true;
+    const car = revealQueue.shift();
+    const box = document.getElementById('carReveal');
+    if (!box) { revealing = false; return; }
+    box.querySelector('.reveal-car').textContent = car.emoji;
+    box.querySelector('.reveal-name').textContent = car.name;
+    box.querySelector('.reveal-desc').textContent = car.condition;
+    box.querySelector('.reveal-count').textContent = state.cars.length + ' / ' + DATA.CARS.length;
+    box.classList.remove('show');
+    void box.offsetWidth;
+    box.classList.add('show');
+    const close = () => {
+      box.classList.remove('show');
+      document.getElementById('revealClose').removeEventListener('click', close);
+      setTimeout(showNextCar, 350);
+    };
+    document.getElementById('revealClose').addEventListener('click', close);
   }
 
   /* ---------- 语音 ---------- */
@@ -198,7 +244,8 @@
         correct: [[523, 0.09], [659, 0.13]],
         wrong: [[240, 0.2]],
         star: [[784, 0.09], [988, 0.09], [1175, 0.16]],
-        badge: [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.2]]
+        badge: [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.2]],
+        unlock: [[392, 0.08], [523, 0.08], [659, 0.08], [784, 0.1], [1047, 0.24]]
       }[type] || [[520, 0.06]];
       let t = audioCtx.currentTime;
       notes.forEach(([freq, dur]) => {

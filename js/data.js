@@ -123,8 +123,28 @@ window.DATA = (function () {
     { id: 5, name: '冠军终点', icon: '🏁', color: 'yellow', desc: '最终大闯关' }
   ];
 
+  const taskCount = s => s.stats.mathCorrect + s.stats.countCorrect + s.stats.logicCorrect +
+    s.stats.matchWins + s.stats.readPoems.length + Object.keys(s.levels || {}).length * 5;
+
+  const CARS = [
+    { id: 'sedan', name: '红色小轿车', emoji: '🚗', condition: '完成 1 个任务', check: s => taskCount(s) >= 1 },
+    { id: 'taxi', name: '黄色出租车', emoji: '🚕', condition: '完成 3 个任务', check: s => taskCount(s) >= 3 },
+    { id: 'suv', name: '蓝色越野车', emoji: '🚙', condition: '完成 6 个任务', check: s => taskCount(s) >= 6 },
+    { id: 'bus', name: '快乐校车', emoji: '🚌', condition: '完成 10 个任务', check: s => taskCount(s) >= 10 },
+    { id: 'van', name: '面包车', emoji: '🚐', condition: '完成 15 个任务', check: s => taskCount(s) >= 15 },
+    { id: 'race', name: '字母赛车', emoji: '🏎️', condition: '完成一次大小写配对', check: s => s.stats.matchWins >= 1 },
+    { id: 'truck', name: '古诗货车', emoji: '🚚', condition: '朗读 1 首古诗', check: s => s.stats.readPoems.length >= 1 },
+    { id: 'fire', name: '消防车', emoji: '🚒', condition: '加减法答对 5 题', check: s => s.stats.mathCorrect >= 5 },
+    { id: 'police', name: '警车', emoji: '🚓', condition: '数数答对 5 题', check: s => s.stats.countCorrect >= 5 },
+    { id: 'pickup', name: '逻辑皮卡', emoji: '🛻', condition: '逻辑挑战答对 5 题', check: s => s.stats.logicCorrect >= 5 },
+    { id: 'ambulance', name: '救护车', emoji: '🚑', condition: '通关第 1 关', check: s => (s.levels[1] || 0) >= 1 },
+    { id: 'tractor', name: '农场拖拉机', emoji: '🚜', condition: '通关第 3 关', check: s => (s.levels[3] || 0) >= 1 },
+    { id: 'tow', name: '工程拖车', emoji: '🚛', condition: '完成 25 个任务', check: s => taskCount(s) >= 25 },
+    { id: 'champion', name: '冠军车队', emoji: '🏆', condition: '通关全部 5 关', check: s => [1, 2, 3, 4, 5].every(k => (s.levels[k] || 0) >= 1) }
+  ];
+
   const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
   const COUNT_EMOJIS = ['🍎', '🍓', '🐣', '🌸', '⭐', '🐟', '🍇', '🎈', '🐻', '🚗'];
 
-  return { LETTERS, POEMS, BADGES, LEVELS, CN_NUM, COUNT_EMOJIS };
+  return { LETTERS, POEMS, BADGES, LEVELS, CARS, CN_NUM, COUNT_EMOJIS };
 })();

@@ -24,6 +24,7 @@
         <button class="nav-item" data-route="numbers"><span class="nav-icon">🚌</span><span>数字王国</span></button>
         <button class="nav-item" data-route="logic"><span class="nav-icon">🏎️</span><span>逻辑挑战</span></button>
         <button class="nav-item" data-route="adventure"><span class="nav-icon">🏁</span><span>闯关冒险</span></button>
+        <button class="nav-item" data-route="garage"><span class="nav-icon">🚗</span><span>汽车图鉴</span></button>
       </nav>
       <div class="side-footer">
         <div class="star-box"><span>⭐</span><strong id="sideStars">0</strong><span>颗星星</span></div>
@@ -59,6 +60,18 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <div class="car-reveal" id="carReveal" role="dialog" aria-modal="true" aria-label="解锁新汽车">
+    <div class="reveal-card">
+      <div class="reveal-rays"></div>
+      <div class="reveal-badge">🎉 解锁新汽车 🎉</div>
+      <div class="reveal-car-wrap"><span class="reveal-car">🚗</span></div>
+      <h2 class="reveal-name">红色小轿车</h2>
+      <p class="reveal-desc">完成 1 个任务</p>
+      <p class="reveal-count">已收集 1 / 14 辆</p>
+      <button class="btn pink" id="revealClose">继续出发 →</button>
+    </div>
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/core.js"></script>

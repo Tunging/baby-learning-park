@@ -203,7 +203,7 @@
           <div class="spacer"></div>
           <span class="pill pink" id="matchScore">已配对 0 / 6</span>
         </div>
-        <p class="hint mt16">先点大写字母，再点它的小写好朋友。全部配对成功可以获得星星！</p>
+        <p class="hint mt16">先点大写字母，再点它的小写好朋友。全部配对成功可以解锁新汽车！</p>
         <div class="match-board mt16">
           <div class="match-col"><div class="match-col-title">大写字母</div>
             ${ups.map(l => `<button class="match-card mc-blue" data-up="${l.up}">${l.up}</button>`).join('')}
@@ -229,7 +229,7 @@
           Store.addStat('matchWins');
           Store.addStar(3);
           confetti(24);
-          toast('🎉 全部配对成功！奖励 3 颗星星', 3000);
+          toast('🎉 全部配对成功！新汽车即将登场', 3000);
         }
       } else {
         selUp.classList.add('wrong'); selLow.classList.add('wrong');
@@ -316,7 +316,7 @@
         Store.markPoem(p.id);
         sfx('click');
         say('poem_' + p.id + '_all', p.title + '。' + p.lines.map(l => l.t).join(''), 'zh-CN', rate);
-        if (isNew) { Store.addStar(2); toast('📖 读完一首诗，奖励 2 颗星星', 2400); }
+        if (isNew) { Store.addStar(2); toast('📖 读完一首诗，汽车图鉴有惊喜！', 2400); }
         else toast('跟着一起大声读吧！', 1600);
       }
       root.querySelector('#readAll').addEventListener('click', () => readAll(0.8));
@@ -427,7 +427,7 @@
     mount(`
       <div class="card">
         <h2 class="section-title"><span class="emoji">🏁</span>闯关冒险</h2>
-        <p class="hint">每一关有 5 道题目，答得越准，得到的星星越多！通关一关就能解锁下一关。</p>
+        <p class="hint">每一关有 5 道题目，答得越准，解锁的玩具汽车越多！通关一关就能解锁下一关。</p>
         <div class="level-grid mt16">${DATA.LEVELS.map((lv, i) => {
           const stars = Store.state.levels[lv.id] || 0;
           const prev = i === 0 ? 1 : (Store.state.levels[DATA.LEVELS[i - 1].id] || 0) >= 1;
@@ -509,7 +509,7 @@
         <div style="font-size:70px" class="floaty">🏆</div>
         <h2 class="section-title" style="justify-content:center">闯关成功！</h2>
         <div style="font-size:54px;letter-spacing:8px">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-        <p class="hint mt16">第 ${id} 关通关，获得 ${stars * 2} 颗星星！${stars === 3 ? '太厉害啦，满分通过！' : '再玩一次可以挑战更多星星哦～'}</p>
+        <p class="hint mt16">第 ${id} 关通关！新的玩具汽车已加入图鉴。${stars === 3 ? '太厉害啦，满分通过！' : '再玩一次可以挑战更多汽车哦～'}</p>
         <div class="row mt24" style="justify-content:center">
           <button class="btn green" id="againLevel">🔄 再玩一次</button>
           <button class="btn pink" id="backLevels">🗺️ 关卡地图</button>
@@ -520,5 +520,30 @@
     });
   }
 
-  window.Games = { letters, poems, numbers, logic, adventure };
+  /* ================= 汽车图鉴 ================= */
+  function garage() {
+    const owned = Store.state.cars;
+    mount(`
+      <div class="card">
+        <div class="row">
+          <h2 class="section-title" style="margin:0"><span class="emoji">🚗</span>汽车图鉴</h2>
+          <div class="spacer"></div>
+          <span class="pill pink">已收集 ${owned.length} / ${DATA.CARS.length} 辆</span>
+        </div>
+        <p class="hint mt16">完成任务就能解锁新的玩具汽车。灰色的是还没遇到的小车，加油收集吧！</p>
+        <div class="garage-grid mt16">${DATA.CARS.map((c, i) => {
+          const got = owned.indexOf(c.id) !== -1;
+          return `<div class="car-card ${color(i)} ${got ? '' : 'locked'}">
+            <div class="car-emoji">${got ? c.emoji : '🔒'}</div>
+            <div class="car-name">${got ? c.name : '神秘汽车'}</div>
+            <div class="car-condition">${got ? '已解锁 ✓' : c.condition}</div>
+          </div>`;
+        }).join('')}</div>
+        <div class="row mt24"><button class="btn blue" id="garageGo">🚀 去完成任务</button></div>
+      </div>`, root => {
+        root.querySelector('#garageGo').addEventListener('click', () => App.go('home'));
+      });
+  }
+
+  window.Games = { letters, poems, numbers, logic, adventure, garage };
 })();
