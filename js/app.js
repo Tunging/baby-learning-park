@@ -1,0 +1,127 @@
+/* 宝贝学习乐园 - 路由与首页 */
+(function () {
+  const { Store, speak, stopSpeak, sfx, toast, confetti } = Core;
+  const TITLES = {
+    home: ['快乐首页', '欢迎来到宝贝学习乐园！'],
+    letters: ['字母乐园', '和 26 个字母宝宝做朋友'],
+    poems: ['古诗花园', '一起读一读好听的古诗'],
+    numbers: ['数字王国', '认数字、算算术、数一数'],
+    logic: ['逻辑挑战', '动动脑筋，发现规律'],
+    adventure: ['闯关冒险', '收集星星，赢取徽章']
+  };
+  const MODULES = [
+    { route: 'letters', icon: '🔤', title: '字母乐园', desc: '26 个字母卡片点一点会发音，再来玩大小写配对！', cls: 'mc-pink', tag: 'ABC' },
+    { route: 'poems', icon: '📖', title: '古诗花园', desc: '8 首经典古诗带拼音，点一下就能跟着朗读。', cls: 'mc-blue', tag: '诗词' },
+    { route: 'numbers', icon: '🔢', title: '数字王国', desc: '认识 0-20，练习 10 以内加减法，数数小游戏。', cls: 'mc-yellow', tag: '数学' },
+    { route: 'logic', icon: '🧩', title: '逻辑挑战', desc: '找规律、图形配对、排顺序，做个聪明小侦探。', cls: 'mc-green', tag: '思维' },
+    { route: 'adventure', icon: '🏆', title: '闯关冒险', desc: '综合闯关拿星星，收集闪闪发光的成就徽章！', cls: 'mc-purple', tag: '冒险' }
+  ];
+
+  function refreshStars() {
+    document.getElementById('sideStars').textContent = Store.state.stars;
+    document.getElementById('topStars').textContent = Store.state.stars;
+  }
+
+  function home() {
+    const s = Store.state;
+    const cleared = Object.keys(s.levels).filter(k => s.levels[k] >= 1).length;
+    const hour = new Date().getHours();
+    const hello = hour < 11 ? '早上好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好';
+    document.getElementById('view').innerHTML = `
+      <section class="hero">
+        <h2>${hello}，小宝贝！👋</h2>
+        <p>今天想玩点什么呢？选一个乐园出发吧！</p>
+        <div class="hero-stats">
+          <div class="hero-stat">⭐ ${s.stars} 颗星星</div>
+          <div class="hero-stat">🎖️ ${s.badges.length} 枚徽章</div>
+          <div class="hero-stat">🏁 通关 ${cleared} / 5</div>
+        </div>
+      </section>
+      <div class="module-grid">${MODULES.map(m => `
+        <button class="module-card ${m.cls}" data-route="${m.route}">
+          <span class="m-icon">${m.icon}</span>
+          <h3>${m.title}</h3>
+          <p>${m.desc}</p>
+          <span class="m-go">开始玩 →</span>
+        </button>`).join('')}</div>
+      <div class="home-bottom">
+        <div class="card">
+          <h2 class="section-title"><span class="emoji">📈</span>我的成长</h2>
+          <div class="mini-progress"><span class="pill yellow">徽章</span>
+            <div class="progress-track"><div class="progress-fill" style="width:${s.badges.length / 8 * 100}%"></div></div>
+            <strong>${s.badges.length}/8</strong></div>
+          <div class="mini-progress"><span class="pill pink">关卡</span>
+            <div class="progress-track"><div class="progress-fill" style="width:${cleared / 5 * 100}%"></div></div>
+            <strong>${cleared}/5</strong></div>
+          <div class="mini-progress"><span class="pill blue">星星</span>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.min(s.stars / 30 * 100, 100)}%"></div></div>
+            <strong>${s.stars}/30</strong></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title"><span class="emoji">💡</span>温馨提示</h2>
+          <p class="hint">每次答对题目、读完古诗、完成配对，都能得到星星 ⭐。攒够 30 颗星星可以解锁「星星收藏家」徽章哦！</p>
+          <p class="hint mt16">点一点右上角的 🔊 可以打开或关闭声音。学习进度会自动保存在这台设备上。</p>
+          <button class="btn small blue mt16" id="resetAll">🧹 重新开始（清空进度）</button>
+        </div>
+      </div>`;
+    document.querySelectorAll('#view [data-route]').forEach(b => b.addEventListener('click', () => go(b.dataset.route)));
+    document.getElementById('resetAll').addEventListener('click', () => {
+      if (confirm('确定要清空所有星星、徽章和闯关进度吗？')) {
+        Store.reset();
+        toast('已重新开始，加油哦！');
+        home();
+      }
+    });
+  }
+
+  function go(route) {
+    if (!TITLES[route]) route = 'home';
+    stopSpeak();
+    location.hash = '#/' + route;
+  }
+
+  function render(route) {
+    document.getElementById('pageTitle').textContent = TITLES[route][0];
+    document.getElementById('pageSubtitle').textContent = TITLES[route][1];
+    document.querySelectorAll('.nav-item, .tab-item').forEach(b => {
+      b.classList.toggle('active', b.dataset.route === route);
+    });
+    refreshStars();
+    if (route === 'home') home();
+    else if (route === 'letters') Games.letters();
+    else if (route === 'poems') Games.poems();
+    else if (route === 'numbers') Games.numbers();
+    else if (route === 'logic') Games.logic();
+    else if (route === 'adventure') Games.adventure();
+    window.scrollTo(0, 0);
+  }
+
+  function init() {
+    document.querySelectorAll('.nav-item, .tab-item').forEach(b => b.addEventListener('click', () => go(b.dataset.route)));
+    document.getElementById('brandBtn').addEventListener('click', () => go('home'));
+    document.getElementById('homeBtn').addEventListener('click', () => go('home'));
+    const soundBtn = document.getElementById('soundBtn');
+    function syncSound() {
+      soundBtn.textContent = Store.state.sound ? '🔊' : '🔇';
+      soundBtn.classList.toggle('muted', !Store.state.sound);
+    }
+    soundBtn.addEventListener('click', () => {
+      Store.state.sound = !Store.state.sound;
+      Store.save();
+      syncSound();
+      if (Store.state.sound) { sfx('click'); toast('🔊 声音打开啦'); }
+      else { stopSpeak(); toast('🔇 声音已关闭'); }
+    });
+    syncSound();
+    window.addEventListener('hashchange', () => {
+      const r = (location.hash || '').replace('#/', '');
+      render(TITLES[r] ? r : 'home');
+    });
+    const r = (location.hash || '').replace('#/', '');
+    render(TITLES[r] ? r : 'home');
+  }
+
+  window.App = { go, refreshStars, home };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
