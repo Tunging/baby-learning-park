@@ -15,8 +15,14 @@ python3 -m http.server 8123
 # 浏览器打开 http://127.0.0.1:8123
 ```
 
+## 在线地址
+https://tunging.github.io/baby-learning-park/
+
+手机扫码请打开仓库中的 `扫码访问.png`。
+
 ## 部署
 静态文件直接托管到任意静态站点（GitHub Pages / EdgeOne / CloudBase 等）即可。
+当前站点已通过 GitHub Pages 发布，仓库：https://github.com/Tunging/baby-learning-park
 所有进度保存在浏览器 localStorage，无需后端。
 
 ## 说明
