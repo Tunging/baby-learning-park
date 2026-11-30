@@ -116,15 +116,15 @@ window.DATA = (function () {
   ];
 
   const LEVELS = [
-    { id: 1, name: '彩虹起点', icon: '🌈', color: 'pink', desc: '认识字母和数字' },
-    { id: 2, name: '呱呱小溪', icon: '🐸', color: 'blue', desc: '数数、找规律' },
-    { id: 3, name: '星星森林', icon: '🌳', color: 'green', desc: '古诗接龙挑战' },
-    { id: 4, name: '云朵城堡', icon: '☁️', color: 'purple', desc: '综合大考验' },
-    { id: 5, name: '梦想山顶', icon: '🏔️', color: 'yellow', desc: '最终大闯关' }
+    { id: 1, name: '起点车站', icon: '🚦', color: 'pink', desc: '认识字母和数字' },
+    { id: 2, name: '嘟嘟公路', icon: '🚗', color: 'blue', desc: '数数、找规律' },
+    { id: 3, name: '星星赛道', icon: '🛣️', color: 'green', desc: '古诗接龙挑战' },
+    { id: 4, name: '云朵隧道', icon: '🚙', color: 'purple', desc: '综合大考验' },
+    { id: 5, name: '冠军终点', icon: '🏁', color: 'yellow', desc: '最终大闯关' }
   ];
 
   const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
-  const COUNT_EMOJIS = ['🍎', '🍓', '🐣', '🌸', '⭐', '🐟', '🍇', '🎈', '🐻', '🍭'];
+  const COUNT_EMOJIS = ['🍎', '🍓', '🐣', '🌸', '⭐', '🐟', '🍇', '🎈', '🐻', '🚗'];
 
   return { LETTERS, POEMS, BADGES, LEVELS, CN_NUM, COUNT_EMOJIS };
 })();

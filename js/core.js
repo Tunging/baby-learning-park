@@ -231,7 +231,7 @@
   function confetti(count, emojis) {
     const layer = document.getElementById('confetti');
     if (!layer) return;
-    const bits = emojis || ['⭐', '🌈', '🍬', '🎉', '💖', '🌟'];
+    const bits = emojis || ['⭐', '🚗', '🏎️', '🏁', '🚦', '🎉'];
     for (let i = 0; i < (count || 18); i++) {
       const s = document.createElement('span');
       s.className = 'confetti-piece';

@@ -1,13 +1,13 @@
 {
   "name": "宝贝学习乐园",
   "short_name": "宝贝乐园",
-  "description": "为4岁小朋友设计的快乐学习工作台",
+  "description": "玩具汽车主题的4岁小朋友快乐学习工作台",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#FFF9F2",
-  "theme_color": "#FF7BAC",
+  "background_color": "#F3F6FB",
+  "theme_color": "#FF5A5F",
   "lang": "zh-CN",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }

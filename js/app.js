@@ -2,19 +2,19 @@
 (function () {
   const { Store, speak, stopSpeak, sfx, toast, confetti } = Core;
   const TITLES = {
-    home: ['快乐首页', '欢迎来到宝贝学习乐园！'],
-    letters: ['字母乐园', '和 26 个字母宝宝做朋友'],
-    poems: ['古诗花园', '一起读一读好听的古诗'],
-    numbers: ['数字王国', '认数字、算算术、数一数'],
-    logic: ['逻辑挑战', '动动脑筋，发现规律'],
-    adventure: ['闯关冒险', '收集星星，赢取徽章']
+    home: ['快乐首页', '小车队集合，准备出发！'],
+    letters: ['字母乐园', '字母卡车装载着 26 个字母'],
+    poems: ['古诗花园', '开着古诗巴士去朗读'],
+    numbers: ['数字王国', '数字加油站，出发！'],
+    logic: ['逻辑挑战', '聪明小司机，绕过路障'],
+    adventure: ['闯关冒险', '冲向终点线，赢取奖杯']
   };
   const MODULES = [
-    { route: 'letters', icon: '🔤', title: '字母乐园', desc: '26 个字母卡片点一点会发音，再来玩大小写配对！', cls: 'mc-pink', tag: 'ABC' },
-    { route: 'poems', icon: '📖', title: '古诗花园', desc: '8 首经典古诗带拼音，点一下就能跟着朗读。', cls: 'mc-blue', tag: '诗词' },
-    { route: 'numbers', icon: '🔢', title: '数字王国', desc: '认识 0-20，练习 10 以内加减法，数数小游戏。', cls: 'mc-yellow', tag: '数学' },
-    { route: 'logic', icon: '🧩', title: '逻辑挑战', desc: '找规律、图形配对、排顺序，做个聪明小侦探。', cls: 'mc-green', tag: '思维' },
-    { route: 'adventure', icon: '🏆', title: '闯关冒险', desc: '综合闯关拿星星，收集闪闪发光的成就徽章！', cls: 'mc-purple', tag: '冒险' }
+    { route: 'letters', icon: '🚚', title: '字母乐园', desc: '开字母卡车，点一点 26 个字母听发音，再玩大小写配对！', cls: 'mc-pink', tag: 'ABC' },
+    { route: 'poems', icon: '🚙', title: '古诗花园', desc: '坐上古诗巴士，8 首古诗带拼音，点一下就能朗读。', cls: 'mc-blue', tag: '诗词' },
+    { route: 'numbers', icon: '🚌', title: '数字王国', desc: '数字加油站：认识 0-20、10 以内加减法和数数游戏。', cls: 'mc-yellow', tag: '数学' },
+    { route: 'logic', icon: '🏎️', title: '逻辑挑战', desc: '驾驶思考赛车，找规律、配图形、排顺序，绕过路障！', cls: 'mc-green', tag: '思维' },
+    { route: 'adventure', icon: '🏁', title: '闯关冒险', desc: '沿着赛道闯关拿星星，收集闪闪发光的成就徽章！', cls: 'mc-purple', tag: '冒险' }
   ];
 
   function refreshStars() {
@@ -29,11 +29,11 @@
     const hello = hour < 11 ? '早上好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好';
     document.getElementById('view').innerHTML = `
       <section class="hero">
-        <h2>${hello}，小宝贝！👋</h2>
-        <p>今天想玩点什么呢？选一个乐园出发吧！</p>
+        <h2>${hello}，小司机！👋</h2>
+        <p>今天想开哪辆小车去学习？选一个站点出发吧！</p>
         <div class="hero-stats">
           <div class="hero-stat">⭐ ${s.stars} 颗星星</div>
-          <div class="hero-stat">🎖️ ${s.badges.length} 枚徽章</div>
+          <div class="hero-stat">🏅 ${s.badges.length} 枚徽章</div>
           <div class="hero-stat">🏁 通关 ${cleared} / 5</div>
         </div>
       </section>
@@ -42,7 +42,7 @@
           <span class="m-icon">${m.icon}</span>
           <h3>${m.title}</h3>
           <p>${m.desc}</p>
-          <span class="m-go">开始玩 →</span>
+          <span class="m-go">发车出发 →</span>
         </button>`).join('')}</div>
       <div class="home-bottom">
         <div class="card">

@@ -173,7 +173,7 @@
   function renderLetterCards(box) {
     box.innerHTML = `
       <div class="card">
-        <h2 class="section-title"><span class="emoji">🔤</span>点一点，听发音</h2>
+        <h2 class="section-title"><span class="emoji">🚚</span>点一点，听发音</h2>
         <p class="hint">点击卡片，听听字母和单词怎么读。每点一个都能认识一个新朋友！</p>
         <div class="letter-grid mt16">${DATA.LETTERS.map((l, i) => `
           <button class="letter-card ${color(i)}" data-i="${i}">
@@ -199,7 +199,7 @@
     box.innerHTML = `
       <div class="card">
         <div class="row">
-          <h2 class="section-title" style="margin:0"><span class="emoji">🧩</span>找找好朋友</h2>
+          <h2 class="section-title" style="margin:0"><span class="emoji">🏎️</span>找找好朋友</h2>
           <div class="spacer"></div>
           <span class="pill pink" id="matchScore">已配对 0 / 6</span>
         </div>
@@ -257,7 +257,7 @@
     if (id) return renderPoemDetail(id);
     mount(`
       <div class="card">
-        <h2 class="section-title"><span class="emoji">📖</span>古诗花园</h2>
+        <h2 class="section-title"><span class="emoji">🚙</span>古诗花园</h2>
         <p class="hint">8 首经典幼儿古诗，带着拼音。点开一首，跟着一起读一读吧！</p>
         <div class="poem-grid mt16">${DATA.POEMS.map((p, i) => `
           <button class="poem-card ${color(i)}" data-poem="${p.id}">
@@ -345,7 +345,7 @@
   function renderNumberCards(box) {
     box.innerHTML = `
       <div class="card">
-        <h2 class="section-title"><span class="emoji">🔢</span>0 到 20 的数字朋友</h2>
+        <h2 class="section-title"><span class="emoji">🚌</span>0 到 20 的数字朋友</h2>
         <p class="hint">点一点数字，听听它怎么读。10 以内还有小圆点帮你数哦！</p>
         <div class="number-grid mt16">${DATA.CN_NUM.map((cn, n) => `
           <button class="number-card ${color(n)}" data-n="${n}">
@@ -395,7 +395,7 @@
     mount(`
       <div class="card">
         <div class="row">
-          <h2 class="section-title" style="margin:0"><span class="emoji">🧩</span>动动小脑筋</h2>
+          <h2 class="section-title" style="margin:0"><span class="emoji">🏎️</span>动动小脑筋</h2>
           <div class="spacer"></div>
           <span class="pill green" id="lScore">答对 0</span>
           <button class="btn small purple" id="lNew">🔄 换一题</button>
@@ -426,7 +426,7 @@
   function adventure() {
     mount(`
       <div class="card">
-        <h2 class="section-title"><span class="emoji">🏆</span>闯关冒险</h2>
+        <h2 class="section-title"><span class="emoji">🏁</span>闯关冒险</h2>
         <p class="hint">每一关有 5 道题目，答得越准，得到的星星越多！通关一关就能解锁下一关。</p>
         <div class="level-grid mt16">${DATA.LEVELS.map((lv, i) => {
           const stars = Store.state.levels[lv.id] || 0;
@@ -441,7 +441,7 @@
         }).join('')}</div>
       </div>
       <div class="card mt16">
-        <h2 class="section-title"><span class="emoji">🎖️</span>成就徽章墙</h2>
+        <h2 class="section-title"><span class="emoji">🏅</span>成就徽章墙</h2>
         <p class="hint">完成小任务，收集闪闪发光的徽章吧！已获得 ${Store.state.badges.length} / ${DATA.BADGES.length} 枚。</p>
         <div class="badge-grid mt16">${DATA.BADGES.map(b => {
           const got = Store.state.badges.indexOf(b.id) !== -1;
